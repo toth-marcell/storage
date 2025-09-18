@@ -67,7 +67,54 @@
       <button type="button" onclick="logout()">Kijelentkezés</button>
       <div>
         <h3>Raktárak</h3>
+        <button type="button" onclick="document.getElementById('newUnitDialog').showModal()">Új raktár</button>
         <ul id="unitList"></ul>
+        <dialog id="newUnitDialog" closedby="any">
+          <article>
+            <header>
+              <h3>Új raktár</h3>
+            </header>
+            <form method="dialog" id="newUnitForm" onsubmit="newUnit(event)">
+              <label>
+                Terület
+                <input type="text" name="area">
+              </label>
+              <label>
+                Tulajdonos id-je (ha üres, akkor automatikusan saját)
+                <input type="number" name="ownerID">
+              </label>
+              <button type="submit">Új raktár</button>
+            </form>
+          </article>
+        </dialog>
+      </div>
+
+      <div>
+        <h3>Tárgyak</h3>
+        <button type="button" onclick="document.getElementById('newItemDialog').showModal()">Új raktár</button>
+        <ul id="itemList"></ul>
+        <dialog id="newItemDialog" closedby="any">
+          <article>
+            <header>
+              <h3>Új tárgy</h3>
+            </header>
+            <form method="dialog" id="newUnitForm" onsubmit="newItem(event)">
+              <label>
+                Név
+                <input type="text" name="name">
+              </label>
+              <label>
+                Darabszám
+                <input type="number" name="count">
+              </label>
+              <label>
+                Raktár id-je
+                <input type="number" name="storageID">
+              </label>
+              <button type="submit">Új tárgy</button>
+            </form>
+          </article>
+        </dialog>
       </div>
     </div>
   </main>

@@ -6,3 +6,7 @@
   width: fit-content;
   min-width: 25%;
 }
+#unitList button {
+  padding: 0;
+  margin: 5px;
+}
