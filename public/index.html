@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raktár kezelő</title>
+  <link rel="stylesheet" href="pico.css">
+  <link rel="stylesheet" href="style.css">
+  <meta name="color-scheme" content="dark light">
+</head>
+
+<body>
+  <main class="container">
+    <h1>Raktár kezelő</h1>
+    <div id="notLoggedIn">
+      <h2>Nem vagy bejelentkezve.</h2>
+      <button type="button" onclick="document.getElementById('registerDialog').showModal()">Regisztráció</button>
+      <button type="button" onclick="document.getElementById('loginDialog').showModal()">Bejelentkezés</button>
+      <dialog id="registerDialog" closedby="any">
+        <article>
+          <header>
+            <h3>Regisztráció</h3>
+          </header>
+          <form method="dialog" id="registerForm" onsubmit="register(event)">
+            <label>
+              Felhasználónév
+              <input type="text" name="username">
+            </label>
+            <label>
+              Jelszó
+              <input type="password" name="password">
+            </label>
+            <label>
+              Születési év
+              <input type="number" name="birthYear">
+            </label>
+            <label>
+              Email cím
+              <input type="email" name="email">
+            </label>
+            <button type="submit">Regisztráció</button>
+          </form>
+        </article>
+      </dialog>
+      <dialog id="loginDialog" closedby="any">
+        <article>
+          <header>
+            <h3>Bejelentkezés</h3>
+          </header>
+          <form method="dialog" id="loginForm" onsubmit="login(event)">
+            <label>
+              Felhasználónév
+              <input type="text" name="username">
+            </label>
+            <label>
+              Jelszó
+              <input type="password" name="password">
+            </label>
+            <button type="submit">Bejelentkezés</button>
+          </form>
+        </article>
+      </dialog>
+    </div>
+    <div id="loggedIn">
+      <h2>Bejelentkezve.</h2>
+      <button type="button" onclick="logout()">Kijelentkezés</button>
+      <div>
+        <h3>Raktárak</h3>
+        <ul id="unitList"></ul>
+      </div>
+    </div>
+  </main>
+  <dialog id="infoDialog">
+    <article id="infoDialogArticle">
+      <p id="infoDialogText"></p>
+      <footer>
+        <form method="dialog"><button class="contrast">OK</button></form>
+      </footer>
+    </article>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+
+</html>

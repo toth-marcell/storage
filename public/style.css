@@ -1,0 +1,8 @@
+:root {
+  font-size: 12pt;
+}
+#infoDialog > article {
+  border: 5px solid;
+  width: fit-content;
+  min-width: 25%;
+}
